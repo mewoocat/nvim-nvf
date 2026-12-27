@@ -104,7 +104,7 @@
     };
 
     visuals = {
-      #indent-blankline.enable = true;
+      indent-blankline.enable = true;
       nvim-scrollbar.enable = true;
       nvim-web-devicons.enable = true;
     };
@@ -260,17 +260,17 @@
       enable = true;
     };
 
-    /*
-    options = {
+    options = let
+      indentSize = 2;
+    in {
       # Set indent size
-      shiftwidth = 2; # Number of spaces inserted when indenting
-      tabstop = 2; # A TAB character looks like 2 spaces
-      softtabstop = 2; # Number of spaces inserted instead of a TAB character
+      shiftwidth = indentSize; # Number of spaces inserted when indenting
+      tabstop = indentSize; # A TAB character looks like 2 spaces
+      softtabstop = indentSize; # Number of spaces inserted instead of a TAB character
       expandtab = true; # Pressing the TAB key will insert spaces instead of a TAB character
 
       wrap = false;
     };
-    */
 
     ui = {
       borders.enable = true;
@@ -283,22 +283,19 @@
       neocord.enable = true;
     };
 
-    #startPlugins = ["neopywal"];
-    luaConfigRC = {
-      globalsScript = ''
-        --vim.g.mapleader = " " -- Set leader to space
-      '';
-      optionsScript = ''
-        -- Tab config
-        --vim.opt.tabstop = 4 -- A TAB character looks like 2 spaces
-        --vim.opt.expandtab = true -- Pressing the TAB key will insert spaces instead of a TAB character
-        --vim.opt.softtabstop = 4 -- Number of spaces inserted instead of a TAB character
-        --vim.opt.shiftwidth = 4 -- Number of spaces inserted when indenting
+    luaConfigPost = ''
+    '';
 
-        -- QML lsp setup
-        --vim.lsp.config['qmlls'] = {
-        --  cmd = {"${pkgs.qt6.qtdeclarative}/bin/qmlls", "-E"}
-        --}
+    #startPlugins = ["neopywal"];
+
+    # Each attr in this set represents group of lua config that will be inserted at an arbitray position in
+    # the resulting "init.lua".
+    luaConfigRC = {
+      # QML lsp setup
+      qmlls = ''
+        vim.lsp.config['qmlls'] = {
+          cmd = {"${pkgs.qt6.qtdeclarative}/bin/qmlls", "-E"}
+        }
       '';
     };
   };
