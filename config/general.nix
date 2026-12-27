@@ -1,5 +1,9 @@
-{pkgs, lib, ...}: {
-# Configure nvim
+{
+  pkgs,
+  lib,
+  ...
+}: {
+  # Configure nvim
   config.vim = {
     /*
     autocomplete.nvim-cmp = {
@@ -13,7 +17,7 @@
       };
     };
     */
-    
+
     autocomplete.blink-cmp = {
       enable = true;
       setupOpts.signature.enabled = true;
@@ -121,7 +125,7 @@
       nvim-docs-view.enable = true;
       trouble.enable = true;
       formatOnSave = true;
-    }; 
+    };
 
     minimap = {
       #codewindow.enable = true; # <leader>mm toggles ... doesn't work anymore
@@ -155,7 +159,7 @@
       };
       registers = "unnamedplus"; # To Always use the system clipboard
     };
-    
+
     globals = {
       mapLeader = " "; # Set leader to space
     };
@@ -236,9 +240,9 @@
     # Key mapping
     maps = {
       normal = {
-          # Note the ":" is used to invoke the command
-          "<leader>e".action =":Neotree toggle right<cr>";
-          #"<leader>fg".action =":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>";
+        # Note the ":" is used to invoke the command
+        "<leader>e".action = ":Neotree toggle right<cr>";
+        #"<leader>fg".action =":lua require('telescope').extensions.live_grep_args.live_grep_args()<CR>";
       };
     };
     # There's also vim.keymaps
@@ -271,7 +275,6 @@
     ui = {
       borders.enable = true;
       borders.globalStyle = "rounded";
-      breadcrumbs.enable = true;
       illuminate.enable = true;
       noice.enable = true; # Highly experimental plugin that completely replaces the UI for messages, cmdline and the popupmenu.
     };
@@ -293,11 +296,10 @@
         --vim.opt.shiftwidth = 4 -- Number of spaces inserted when indenting
 
         -- QML lsp setup
-        vim.lsp.config['qmlls'] = {
-          cmd = {"${pkgs.qt6.qtdeclarative}/bin/qmlls", "-E"}
-        }
+        --vim.lsp.config['qmlls'] = {
+        --  cmd = {"${pkgs.qt6.qtdeclarative}/bin/qmlls", "-E"}
+        --}
       '';
     };
-
   };
 }
